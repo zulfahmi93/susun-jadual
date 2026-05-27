@@ -509,7 +509,7 @@ cycles:
         feat(db): cycle 001.1 — core schema + RLS
         ```
 
-        Stage: `supabase/migrations/001_init.sql`, the pgTAP test file(s), `docs/decisions/0003-soft-delete-cascade-strategy.md`, `docs/plan-001.yaml`, `docs/cycles/001.1.md`. Drop unchanged files. After cycle commit: `git rev-parse --short HEAD` → set cycle 001.1 `status:`/`shipped:` in `plan-001.yaml` → hash-fill commit `docs(progress): fill cycle 001.1 commit hash`.
+        Stage: `supabase/migrations/001_init.sql`, the pgTAP test file(s), `docs/decisions/0003-soft-delete-cascade-strategy.md`, `docs/plan-001.yaml`, `docs/cycles/001.1.yaml`. Drop unchanged files. After cycle commit: `git rev-parse --short HEAD` → set cycle 001.1 `status:`/`shipped:` in `plan-001.yaml` → hash-fill commit `docs(progress): fill cycle 001.1 commit hash`.
 
         Out of bounds: no EF scaffold (001.2); no seed data (001.3); no app/api/web/solver code; no `seed.sql`.
 
@@ -578,9 +578,9 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); **`docs/cycles/001.1.md` — read the architect verdict (deferred to 001.1); treat the locked schema shape as load-bearing**; `docs/plan-001.yaml` (status); `supabase/migrations/001_init.sql`; `CLAUDE.md` §"Test harness" (Respawn reset; Testcontainers Postgres).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); **`docs/cycles/001.1.yaml` — read the architect verdict (deferred to 001.1); treat the locked schema shape as load-bearing**; `docs/plan-001.yaml` (status); `supabase/migrations/001_init.sql`; `CLAUDE.md` §"Test harness" (Respawn reset; Testcontainers Postgres).
 
-        Architecture review: **DEFERRED to Cycle 001.1.** Do NOT call the architect. Read 001.1's verdict from `docs/cycles/001.1.md` and honour the schema decisions (enum mapping, FK conventions, soft-delete filter).
+        Architecture review: **DEFERRED to Cycle 001.1.** Do NOT call the architect. Read 001.1's verdict from `docs/cycles/001.1.yaml` and honour the schema decisions (enum mapping, FK conventions, soft-delete filter).
 
         RED (`haiku`, in-session): tests per plan-001.yaml (cycle 001.2) RED block (`ResolveDbContext_FromDI_Succeeds`, `GenerationJob_Status_IsEnum`, `GenerationJob_InputPayload_IsJsonb`, `TimetableSlot_LockedByUser_DefaultsFalse`, `PeriodAllocation_OverrideSource_IsEnum`, `SoftDeletedTeacher_NotReturnedByDefaultQuery`, etc.).
 
@@ -598,7 +598,7 @@ cycles:
         feat(api): cycle 001.2 — EF Core DbContext
         ```
 
-        Stage: `apps/api/**` (DbContext, entity configs, converters, test files), `docs/plan-001.yaml`, `docs/cycles/001.2.md`. Drop unchanged files. Hash-fill: `docs(progress): fill cycle 001.2 commit hash`.
+        Stage: `apps/api/**` (DbContext, entity configs, converters, test files), `docs/plan-001.yaml`, `docs/cycles/001.2.yaml`. Drop unchanged files. Hash-fill: `docs(progress): fill cycle 001.2 commit hash`.
 
         Out of bounds: no schema edits (001.1 is frozen — if the schema is wrong, STOP, do not patch the migration); no seed (001.3); no endpoints (Phase 4); no web/solver.
 
@@ -687,7 +687,7 @@ cycles:
         feat(db): cycle 001.3 — KSSR allocation seed
         ```
 
-        Stage: `supabase/seed.sql`, the pgTAP seed test, `docs/plan-001.yaml`, `docs/cycles/001.3.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.3 commit hash`.
+        Stage: `supabase/seed.sql`, the pgTAP seed test, `docs/plan-001.yaml`, `docs/cycles/001.3.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.3 commit hash`.
 
         Out of bounds: no schema edits (001.1); no EF (001.2); no app code.
 
@@ -792,7 +792,7 @@ cycles:
         feat(solver): cycle 001.4 — /solve contract
         ```
 
-        Stage: `services/solver/main.py`, `services/solver/schemas.py`, `services/solver/scripts/dump-openapi.py`, `services/solver/openapi.json`, `services/solver/tests/...`, `services/solver/tests/fixtures/tiny-school.json`, `docs/decisions/0005-openapi-driven-contract.md`, `docs/plan-001.yaml`, `docs/cycles/001.4.md`. Drop unchanged files. Hash-fill commit: `docs(progress): fill cycle 001.4 commit hash`.
+        Stage: `services/solver/main.py`, `services/solver/schemas.py`, `services/solver/scripts/dump-openapi.py`, `services/solver/openapi.json`, `services/solver/tests/...`, `services/solver/tests/fixtures/tiny-school.json`, `docs/decisions/0005-openapi-driven-contract.md`, `docs/plan-001.yaml`, `docs/cycles/001.4.yaml`. Drop unchanged files. Hash-fill commit: `docs(progress): fill cycle 001.4 commit hash`.
 
         Out of bounds: no real OR-Tools model (001.5); no .NET (001.8); no DB schema (001.1).
 
@@ -941,7 +941,7 @@ cycles:
         feat(solver): cycle 001.5 — CP-SAT hard model
         ```
 
-        Stage: `services/solver/model.py`, `services/solver/verify.py`, `services/solver/tests/...`, `services/solver/tests/fixtures/...`, `docs/plan-001.yaml`, `docs/cycles/001.5.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.5 commit hash`.
+        Stage: `services/solver/model.py`, `services/solver/verify.py`, `services/solver/tests/...`, `services/solver/tests/fixtures/...`, `docs/plan-001.yaml`, `docs/cycles/001.5.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.5 commit hash`.
 
         Out of bounds: no soft constraints (001.6); no benchmark fixtures (001.7); no .NET (001.8); no schema/web edits.
 
@@ -1016,7 +1016,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.5.md` (model structure); `docs/plan-001.yaml` (status); `services/solver/model.py`; `docs/research-report.md §3.6` (soft-constraint weights).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.5.yaml` (model structure); `docs/plan-001.yaml` (status); `services/solver/model.py`; `docs/research-report.md §3.6` (soft-constraint weights).
 
         Architecture review: **REQUIRED (opus, `ai-engineer`).** Spawn `ai-engineer` (opus) BEFORE RED. Lock: soft-constraint weight defaults; the infeasibility-vs-suboptimality boundary (empty soft list = no objective = first feasible). NO-GO → STOP + STATUS.md.
 
@@ -1036,7 +1036,7 @@ cycles:
         feat(solver): cycle 001.6 — soft constraints
         ```
 
-        Stage: `services/solver/model.py`, `services/solver/schemas.py` (weights), `services/solver/README.md`, `services/solver/tests/...`, `docs/plan-001.yaml`, `docs/cycles/001.6.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.6 commit hash`.
+        Stage: `services/solver/model.py`, `services/solver/schemas.py` (weights), `services/solver/README.md`, `services/solver/tests/...`, `docs/plan-001.yaml`, `docs/cycles/001.6.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.6 commit hash`.
 
         Out of bounds: no benchmark/CI (001.7); no .NET; no schema/web.
 
@@ -1134,7 +1134,7 @@ cycles:
         test(solver): cycle 001.7 — benchmark + CI
         ```
 
-        Stage: `services/solver/scripts/gen_fixture.py`, `services/solver/tests/fixtures/{tiny,small,typical}-school.json`, the benchmark test, `.github/workflows/solver-nightly.yml`, `docs/plan-001.yaml`, `docs/cycles/001.7.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.7 commit hash`.
+        Stage: `services/solver/scripts/gen_fixture.py`, `services/solver/tests/fixtures/{tiny,small,typical}-school.json`, the benchmark test, `.github/workflows/solver-nightly.yml`, `docs/plan-001.yaml`, `docs/cycles/001.7.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.7 commit hash`.
 
         Out of bounds: no model/soft-constraint changes (001.5/001.6); no .NET/web/db.
 
@@ -1211,9 +1211,9 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.4.md` (OpenAPI-driven decision — deferred verdict); `docs/plan-001.yaml` (status); `services/solver/openapi.json`; `CLAUDE.md` §"Test harness" (Testcontainers).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.4.yaml` (OpenAPI-driven decision — deferred verdict); `docs/plan-001.yaml` (status); `services/solver/openapi.json`; `CLAUDE.md` §"Test harness" (Testcontainers).
 
-        Architecture review: **DEFERRED to Cycle 001.4.** Do NOT call the architect. Read 001.4's verdict (OpenAPI-driven contract; Refitter) from `docs/cycles/001.4.md` and honour it.
+        Architecture review: **DEFERRED to Cycle 001.4.** Do NOT call the architect. Read 001.4's verdict (OpenAPI-driven contract; Refitter) from `docs/cycles/001.4.yaml` and honour it.
 
         RED (`haiku`, in-session): tests per plan-001.yaml (cycle 001.8) RED block (`SolverContract_AcceptsCSharpDto_AndReturnsValidResponse`, `SolverContract_ReturnsStructuredInfeasibility_OnOverbookedPayload`).
 
@@ -1231,7 +1231,7 @@ cycles:
         test(api): cycle 001.8 — solver contract smoke
         ```
 
-        Stage: `apps/api/tests/Integration/SolverContractTests.cs`, the generated solver client, the CI regenerate step, `docs/plan-001.yaml`, `docs/cycles/001.8.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.8 commit hash`.
+        Stage: `apps/api/tests/Integration/SolverContractTests.cs`, the generated solver client, the CI regenerate step, `docs/plan-001.yaml`, `docs/cycles/001.8.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.8 commit hash`.
 
         Out of bounds: do NOT edit `Program.cs`, app endpoints, or any `apps/api/` production code beyond the generated client; no solver model changes; no web/db.
 
@@ -1316,7 +1316,7 @@ cycles:
         feat(web): cycle 001.9 — onboarding page
         ```
 
-        Stage: `apps/web/app/onboarding/**`, `apps/web/components/TrustCommitments.tsx`, web test files, `docs/decisions/0002-data-residency-sg.md`, `docs/plan-001.yaml`, `docs/cycles/001.9.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.9 commit hash`.
+        Stage: `apps/web/app/onboarding/**`, `apps/web/components/TrustCommitments.tsx`, web test files, `docs/decisions/0002-data-residency-sg.md`, `docs/plan-001.yaml`, `docs/cycles/001.9.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.9 commit hash`.
 
         Out of bounds: no auth/middleware (001.10); no PDPA consent (001.11); no api/solver/db code; do NOT edit `app/setup/org/` (that's 001.10).
 
@@ -1386,7 +1386,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory. **Security tier** — `security-reviewer` second pass required; both must return APPROVED.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.1.md` (RLS contract) + `docs/cycles/001.9.md` (onboarding handoff); `docs/plan-001.yaml` (status); `apps/web/app/onboarding/` (001.9 page to redirect to); `supabase/migrations/001_init.sql` (orgs/profiles + RLS).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.1.yaml` (RLS contract) + `docs/cycles/001.9.yaml` (onboarding handoff); `docs/plan-001.yaml` (status); `apps/web/app/onboarding/` (001.9 page to redirect to); `supabase/migrations/001_init.sql` (orgs/profiles + RLS).
 
         Architecture review: **REQUIRED (opus).** Spawn `software-architect` (opus) BEFORE RED. Lock: auth boundary + where RLS is enforced (API edge vs DB); org-create transaction; redirect chain (`/login` → `/onboarding` → `/setup/org` → `/setup/pdpa-consent`); i18n scaffolding shape (next-intl provider at root; namespacing per route; dev-throw on missing key). NO-GO → STOP + STATUS.md.
 
@@ -1406,7 +1406,7 @@ cycles:
         feat(web): cycle 001.10 — auth + org bootstrap
         ```
 
-        Stage: `apps/web/middleware.ts`, `apps/web/app/setup/org/**`, `apps/web/locales/en.json`, `apps/web/hooks/useOrg.ts`, the org-create route handler, `apps/api/**` (only if the org-create endpoint is .NET — new files; `Program.cs` DI append-only), test files, `docs/plan-001.yaml`, `docs/cycles/001.10.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.10 commit hash`.
+        Stage: `apps/web/middleware.ts`, `apps/web/app/setup/org/**`, `apps/web/locales/en.json`, `apps/web/hooks/useOrg.ts`, the org-create route handler, `apps/api/**` (only if the org-create endpoint is .NET — new files; `Program.cs` DI append-only), test files, `docs/plan-001.yaml`, `docs/cycles/001.10.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.10 commit hash`.
 
         Out of bounds: no PDPA consent page/endpoint (001.11); no teachers/subjects (001.12); no jobs (Phase 4); do not edit the 001.9 onboarding page body (only link to it).
 
@@ -1471,7 +1471,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory. **Security tier** — `security-reviewer` second pass required.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.10.md` (consent slots into the redirect chain) + `docs/cycles/001.19.md` (revoke triggers delete flow); `docs/plan-001.yaml` (status); `apps/web/app/setup/` shell; `CLAUDE.md` §"Honesty boundary".
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.10.yaml` (consent slots into the redirect chain) + `docs/cycles/001.19.yaml` (revoke triggers delete flow); `docs/plan-001.yaml` (status); `apps/web/app/setup/` shell; `CLAUDE.md` §"Honesty boundary".
 
         Architecture review: **REQUIRED (opus).** Spawn `software-architect` (opus) BEFORE RED. Lock: PDPA Section 7 (notice obligation) + Section 17 (data-subject rights) modelled into the consent flow; declined-consent path (must NOT write the org row); revoke → 001.19 delete with 30-day grace. NO-GO → STOP.
 
@@ -1491,7 +1491,7 @@ cycles:
         feat(web): cycle 001.11 — PDPA consent
         ```
 
-        Stage: `apps/web/app/setup/pdpa-consent/**`, `apps/web/components/PdpaModal.tsx`, the pdpa-consent + dpa-template endpoints (`apps/api/**`, `Program.cs` DI append-only), `apps/web/locales/en.json` (append-only), test files, `docs/plan-001.yaml`, `docs/cycles/001.11.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.11 commit hash`.
+        Stage: `apps/web/app/setup/pdpa-consent/**`, `apps/web/components/PdpaModal.tsx`, the pdpa-consent + dpa-template endpoints (`apps/api/**`, `Program.cs` DI append-only), `apps/web/locales/en.json` (append-only), test files, `docs/plan-001.yaml`, `docs/cycles/001.11.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.11 commit hash`.
 
         Out of bounds: do NOT edit the org-create endpoint or auth middleware (001.10); no teachers/subjects (001.12); no jobs.
 
@@ -1559,7 +1559,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.10.md` (auth + wizard shell) + `docs/cycles/001.1.md` (D4 draft-state note); `docs/plan-001.yaml` (status); `apps/web/app/setup/` shell; `supabase/migrations/001_init.sql`.
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.10.yaml` (auth + wizard shell) + `docs/cycles/001.1.yaml` (D4 draft-state note); `docs/plan-001.yaml` (status); `apps/web/app/setup/` shell; `supabase/migrations/001_init.sql`.
 
         Architecture review: **REQUIRED (sonnet).** Spawn `software-architect` (sonnet) BEFORE RED. Lock: draft-state persistence shape — server-side `teachers_draft` / `subjects_draft` tables keyed by `(org_id, session_id)`; promotion + cleanup on submit (per D4). NO-GO → STOP.
 
@@ -1579,7 +1579,7 @@ cycles:
         feat(web): cycle 001.12 — teachers/subjects CRUD
         ```
 
-        Stage: `apps/web/app/setup/{teachers,subjects}/**`, `apps/web/components/EntityTable.tsx`, `apps/web/hooks/useDraftPersistence.ts`, the teachers/subjects endpoints (`apps/api/**`, DI append-only), `supabase/migrations/002_drafts.sql`, `apps/web/lib/api.ts` + `locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.12.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.12 commit hash`.
+        Stage: `apps/web/app/setup/{teachers,subjects}/**`, `apps/web/components/EntityTable.tsx`, `apps/web/hooks/useDraftPersistence.ts`, the teachers/subjects endpoints (`apps/api/**`, DI append-only), `supabase/migrations/002_drafts.sql`, `apps/web/lib/api.ts` + `locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.12.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.12 commit hash`.
 
         Out of bounds: no unavailability UI (001.13); no classes/allocations (001.14); no worker (001.17); do not edit `001_init.sql`.
 
@@ -1646,7 +1646,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.12.md` (`EntityTable<T>`, draft patterns) + `docs/cycles/001.1.md` (`teacher_unavailable_slots`); `docs/plan-001.yaml` (status); `apps/web/app/setup/teachers/`.
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.12.yaml` (`EntityTable<T>`, draft patterns) + `docs/cycles/001.1.yaml` (`teacher_unavailable_slots`); `docs/plan-001.yaml` (status); `apps/web/app/setup/teachers/`.
 
         Architecture review: **REQUIRED (opus, `uiux-expert`).** Spawn `uiux-expert` (opus) BEFORE RED. Lock: the calendar interaction model is term-start static config; click-drag + bulk affordance shapes; preview-before-commit for bulk fills. NO-GO → STOP.
 
@@ -1666,7 +1666,7 @@ cycles:
         feat(web): cycle 001.13 — unavailability UI
         ```
 
-        Stage: `apps/web/app/setup/teachers/[id]/unavailability/**`, `apps/web/components/TimeGrid.tsx`, the unavailability endpoints (`apps/api/**`, DI append-only), `apps/web/lib/api.ts` + `locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.13.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.13 commit hash`.
+        Stage: `apps/web/app/setup/teachers/[id]/unavailability/**`, `apps/web/components/TimeGrid.tsx`, the unavailability endpoints (`apps/api/**`, DI append-only), `apps/web/lib/api.ts` + `locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.13.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.13 commit hash`.
 
         Out of bounds: no classes/allocations (001.14); no job polling (001.18); no schema edits.
 
@@ -1740,7 +1740,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.12.md` (`EntityTable<T>`) + `docs/cycles/001.1.md` (`override_source` C6) + `docs/cycles/001.3.md` (templates seed); `docs/plan-001.yaml` (status); `apps/web/app/setup/`.
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.12.yaml` (`EntityTable<T>`) + `docs/cycles/001.1.yaml` (`override_source` C6) + `docs/cycles/001.3.yaml` (templates seed); `docs/plan-001.yaml` (status); `apps/web/app/setup/`.
 
         Architecture review: **REQUIRED (opus, `uiux-expert`).** Spawn `uiux-expert` (opus) BEFORE RED. Lock: matrix interaction model — the three states' visual distinction; inline right-click bulk-fill ("apply Std 4 template to this row" / "copy this row to all Std 4 classes"); persistent end-of-row live-counter (text, not transient colour — presbyopia). NO-GO → STOP.
 
@@ -1760,7 +1760,7 @@ cycles:
         feat(web): cycle 001.14 — allocation matrix
         ```
 
-        Stage: `apps/web/app/setup/{classes,allocations}/**`, `apps/web/components/AllocationMatrix.tsx`, the allocations endpoints (`apps/api/**`, DI append-only), `apps/web/lib/api.ts` + `locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.14.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.14 commit hash`.
+        Stage: `apps/web/app/setup/{classes,allocations}/**`, `apps/web/components/AllocationMatrix.tsx`, the allocations endpoints (`apps/api/**`, DI append-only), `apps/web/lib/api.ts` + `locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.14.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.14 commit hash`.
 
         Out of bounds: no unavailability UI (001.13); no job polling (001.18); no schema edits.
 
@@ -1841,7 +1841,7 @@ cycles:
         feat(web): cycle 001.15 — time-grid editor
         ```
 
-        Stage: `apps/web/app/setup/grid/**`, `apps/web/hooks/useTimeGrid.ts`, `apps/web/lib/api.ts` (append-only), `apps/web/locales/en.json` (append-only), test files, `docs/plan-001.yaml`, `docs/cycles/001.15.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.15 commit hash`.
+        Stage: `apps/web/app/setup/grid/**`, `apps/web/hooks/useTimeGrid.ts`, `apps/web/lib/api.ts` (append-only), `apps/web/locales/en.json` (append-only), test files, `docs/plan-001.yaml`, `docs/cycles/001.15.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.15 commit hash`.
 
         Out of bounds: no teachers/subjects (001.12); no classes/allocations (001.14); no api/solver/db production code.
 
@@ -1913,7 +1913,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory. **Security tier** — `security-reviewer` second pass required.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.1.md` (job lifecycle + `input_payload` column) + `docs/cycles/001.4.md` (SolveRequest shape the payload must match); `docs/plan-001.yaml` (status); `apps/api/**` (DbContext + entities); `services/solver/openapi.json` (payload shape).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.1.yaml` (job lifecycle + `input_payload` column) + `docs/cycles/001.4.yaml` (SolveRequest shape the payload must match); `docs/plan-001.yaml` (status); `apps/api/**` (DbContext + entities); `services/solver/openapi.json` (payload shape).
 
         Architecture review: **REQUIRED (opus).** Spawn `software-architect` (opus) BEFORE RED. Lock: job lifecycle state machine; idempotency / double-submit protection (409 with existing job id); **payload snapshot at submit-time** (C3) — later edits must NOT change a queued job's payload; how prior locked_assignments are pulled in (C7). NO-GO → STOP.
 
@@ -1933,7 +1933,7 @@ cycles:
         feat(api): cycle 001.16 — POST /jobs + snapshot
         ```
 
-        Stage: `apps/api/**` (`JobsEndpoints.cs`, `JobPayloadMaterialiser.cs`, tests; `Program.cs` Hangfire/DI append-only), `docs/plan-001.yaml`, `docs/cycles/001.16.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.16 commit hash`.
+        Stage: `apps/api/**` (`JobsEndpoints.cs`, `JobPayloadMaterialiser.cs`, tests; `Program.cs` Hangfire/DI append-only), `docs/plan-001.yaml`, `docs/cycles/001.16.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.16 commit hash`.
 
         Out of bounds: no worker/dispatch (001.17); no status/result endpoints (001.18); no web/solver/db schema edits.
 
@@ -2009,7 +2009,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.16.md` (job lifecycle) + `docs/cycles/001.8.md` (Refitter client) + `docs/cycles/001.5.md` (recovery_hints types); `docs/plan-001.yaml` (status); `services/solver/openapi.json`; `apps/api/**`.
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.16.yaml` (job lifecycle) + `docs/cycles/001.8.yaml` (Refitter client) + `docs/cycles/001.5.yaml` (recovery_hints types); `docs/plan-001.yaml` (status); `services/solver/openapi.json`; `apps/api/**`.
 
         Architecture review: **REQUIRED (sonnet, `dotnet-expert` lead).** Spawn `dotnet-expert` (sonnet) BEFORE RED. Lock (record in cycle notes): retry policy; timeout handling; partial (solver self-abort, 200 + `status:partial`) vs timeout (.NET HTTP-abort, no slots) boundary; InfeasibilityExplainer BM/EN templates; `UsePostgreSqlStorage(o => o.SchemaName="hangfire")` (C20). NO-GO → STOP.
 
@@ -2029,7 +2029,7 @@ cycles:
         feat(api): cycle 001.17 — Hangfire solve worker
         ```
 
-        Stage: `apps/api/**` (`SolveJobHandler.cs`, `InfeasibilityExplainer.cs`, `ISolverClient.cs`, locales scaffold, tests; `Program.cs` DI append-only), `docs/plan-001.yaml`, `docs/cycles/001.17.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.17 commit hash`.
+        Stage: `apps/api/**` (`SolveJobHandler.cs`, `InfeasibilityExplainer.cs`, `ISolverClient.cs`, locales scaffold, tests; `Program.cs` DI append-only), `docs/plan-001.yaml`, `docs/cycles/001.17.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.17 commit hash`.
 
         Out of bounds: no `POST /jobs` edits (001.16 frozen); no status/result endpoints (001.18); no teachers/subjects (001.12); no solver/web/db schema.
 
@@ -2094,9 +2094,9 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.16.md` (job lifecycle — deferred verdict) + `docs/cycles/001.17.md` (what the worker writes); `docs/plan-001.yaml` (status); `apps/api/**`.
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.16.yaml` (job lifecycle — deferred verdict) + `docs/cycles/001.17.yaml` (what the worker writes); `docs/plan-001.yaml` (status); `apps/api/**`.
 
-        Architecture review: **DEFERRED to Cycle 001.16.** Do NOT call the architect. Read 001.16's verdict from `docs/cycles/001.16.md` and honour the job-lifecycle decisions.
+        Architecture review: **DEFERRED to Cycle 001.16.** Do NOT call the architect. Read 001.16's verdict from `docs/cycles/001.16.yaml` and honour the job-lifecycle decisions.
 
         RED (`sonnet`, in-session): tests per plan-001.yaml (cycle 001.18) RED block (returns current status + verification; done job returns all slots; queued job timetable → 404; list scoped to org; infeasible includes recovery hints with human messages).
 
@@ -2114,7 +2114,7 @@ cycles:
         feat(api): cycle 001.18 — job status + result
         ```
 
-        Stage: `apps/api/**` (`JobDtoMapper.cs` + endpoints + tests; DI append-only), `apps/web/**` (poll hook; `lib/api.ts` append-only), `docs/plan-001.yaml`, `docs/cycles/001.18.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.18 commit hash`.
+        Stage: `apps/api/**` (`JobDtoMapper.cs` + endpoints + tests; DI append-only), `apps/web/**` (poll hook; `lib/api.ts` append-only), `docs/plan-001.yaml`, `docs/cycles/001.18.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.18 commit hash`.
 
         Out of bounds: no `POST /jobs` (001.16) / worker (001.17) edits; no result UI (001.20); no unavailability/allocations (001.13/001.14).
 
@@ -2183,7 +2183,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory. **Security tier** — `security-reviewer` second pass required.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.1.md` (soft-delete strategy) + `docs/cycles/001.10.md` (auth boundary); `docs/plan-001.yaml` (status); `apps/api/**` (DbContext + entities from 001.2).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.1.yaml` (soft-delete strategy) + `docs/cycles/001.10.yaml` (auth boundary); `docs/plan-001.yaml` (status); `apps/api/**` (DbContext + entities from 001.2).
 
         Architecture review: **REQUIRED (opus).** Spawn `software-architect` (opus) BEFORE RED. Lock: PDPA Section 17 obligations; soft-delete grace window (30 days); restore semantics; what "export" must include (incl. soft-deleted history rows). NO-GO → STOP + STATUS.md.
 
@@ -2203,7 +2203,7 @@ cycles:
         feat(api): cycle 001.19 — data-subject rights
         ```
 
-        Stage: `apps/api/**` (`OrgDataRightsEndpoints.cs` + audit log; `Program.cs` DI append-only), `infra/cron-jobs.md`, `supabase/**` (cron policy if SQL), test files, `docs/plan-001.yaml`, `docs/cycles/001.19.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.19 commit hash`.
+        Stage: `apps/api/**` (`OrgDataRightsEndpoints.cs` + audit log; `Program.cs` DI append-only), `infra/cron-jobs.md`, `supabase/**` (cron policy if SQL), test files, `docs/plan-001.yaml`, `docs/cycles/001.19.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.19 commit hash`.
 
         Out of bounds: do NOT edit the org-create endpoint (001.10); no jobs (001.16–001.18); no web/solver.
 
@@ -2272,7 +2272,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.18.md` (GET timetable) + `docs/cycles/001.16.md` (re-run with locks) + `docs/cycles/001.13.md` (`<TimeGrid />`); `docs/plan-001.yaml` (status); `CLAUDE.md` §"Honesty boundary".
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.18.yaml` (GET timetable) + `docs/cycles/001.16.yaml` (re-run with locks) + `docs/cycles/001.13.yaml` (`<TimeGrid />`); `docs/plan-001.yaml` (status); `CLAUDE.md` §"Honesty boundary".
 
         Architecture review: **REQUIRED (opus, `uiux-expert`).** Spawn `uiux-expert` (opus) BEFORE RED. Lock: mobile-first 390px as the PRIMARY acceptance criterion; verifier-banner copy; cell-lock affordance shape. NO-GO → STOP.
 
@@ -2292,7 +2292,7 @@ cycles:
         feat(web): cycle 001.20 — timetable grid view
         ```
 
-        Stage: `apps/web/app/jobs/[id]/view/**`, `apps/web/components/TimetableGrid.tsx`, the lock-write endpoint (`apps/api/**`, DI append-only), `apps/web/locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.20.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.20 commit hash`.
+        Stage: `apps/web/app/jobs/[id]/view/**`, `apps/web/components/TimetableGrid.tsx`, the lock-write endpoint (`apps/api/**`, DI append-only), `apps/web/locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.20.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.20 commit hash`.
 
         Out of bounds: no failure-mode render paths (001.21); no share URL (001.22); no PDF (001.23).
 
@@ -2359,7 +2359,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.20.md` (the view page) + `docs/cycles/001.17.md` (recovery_hints shape); `docs/plan-001.yaml` (status).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.20.yaml` (the view page) + `docs/cycles/001.17.yaml` (recovery_hints shape); `docs/plan-001.yaml` (status).
 
         Architecture review: **REQUIRED (opus, `uiux-expert`).** Spawn `uiux-expert` (opus) BEFORE RED. Lock: this is the product's truth-telling moment — the relaxation flow shape; the anti-dead-end rule (every hint has either a deep-link or an apply-relaxation affordance). NO-GO → STOP.
 
@@ -2379,7 +2379,7 @@ cycles:
         feat(web): cycle 001.21 — failure-mode UX
         ```
 
-        Stage: `apps/web/app/jobs/[id]/view/**`, `apps/web/components/RecoveryHint.tsx`, the relaxation modal, `apps/web/locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.21.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.21 commit hash`.
+        Stage: `apps/web/app/jobs/[id]/view/**`, `apps/web/components/RecoveryHint.tsx`, the relaxation modal, `apps/web/locales/en.json` (append-only), tests, `docs/plan-001.yaml`, `docs/cycles/001.21.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.21 commit hash`.
 
         Out of bounds: no share URL (001.22); no deploy (6.x); no api/solver/db production code (consume existing endpoints only).
 
@@ -2452,7 +2452,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory. **Security tier** — `security-reviewer` second pass required.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.20.md` (grid for read-only reuse) + `docs/cycles/001.18.md` (timetable fetch); `docs/plan-001.yaml` (status); `infra/secrets-runbook.md` (signing-key rotation, gitignored).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.20.yaml` (grid for read-only reuse) + `docs/cycles/001.18.yaml` (timetable fetch); `docs/plan-001.yaml` (status); `infra/secrets-runbook.md` (signing-key rotation, gitignored).
 
         Architecture review: **REQUIRED (opus).** Spawn `software-architect` (opus) BEFORE RED. Lock: signed-URL signature scheme (HMAC + nonce); revocation; PDPA threat model on teacher-name exposure (opt-in by sharing). NO-GO → STOP.
 
@@ -2472,7 +2472,7 @@ cycles:
         feat(api): cycle 001.22 — signed share URL
         ```
 
-        Stage: `apps/api/**` (`IShareTokenService.cs` + share endpoints + rate-limit + tests; DI append-only), `apps/web/app/share/[token]/**`, `infra/secrets-runbook.md` (if not gitignored-only; otherwise note in cycle notes), `docs/plan-001.yaml`, `docs/cycles/001.22.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.22 commit hash`.
+        Stage: `apps/api/**` (`IShareTokenService.cs` + share endpoints + rate-limit + tests; DI append-only), `apps/web/app/share/[token]/**`, `infra/secrets-runbook.md` (if not gitignored-only; otherwise note in cycle notes), `docs/plan-001.yaml`, `docs/cycles/001.22.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.22 commit hash`.
 
         Out of bounds: no failure UX (001.21); no deploy (6.x); do not edit the authed `/jobs/[id]/view` page.
 
@@ -2545,7 +2545,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.18.md` (GET timetable); `docs/plan-001.yaml` (status); `apps/api/**`; `docs/research-report.md §4` (PDF trade-off).
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.18.yaml` (GET timetable); `docs/plan-001.yaml` (status); `apps/api/**`; `docs/research-report.md §4` (PDF trade-off).
 
         Architecture review: **REQUIRED (sonnet, `dotnet-expert` lead).** Spawn `dotnet-expert` (sonnet) BEFORE RED. Lock: PDF library (QuestPDF community licence — revenue gate) + the sign-or-not decision (recorded in ADR `0001-pdf-no-encryption.md`). NO-GO → STOP.
 
@@ -2565,7 +2565,7 @@ cycles:
         feat(api): cycle 001.23 — PDF export
         ```
 
-        Stage: `apps/api/**` (3 QuestPDF docs + endpoints + tests; DI append-only), `supabase/**` (storage policy if SQL), `docs/decisions/0001-pdf-no-encryption.md`, `docs/plan-001.yaml`, `docs/cycles/001.23.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.23 commit hash`.
+        Stage: `apps/api/**` (3 QuestPDF docs + endpoints + tests; DI append-only), `supabase/**` (storage policy if SQL), `docs/decisions/0001-pdf-no-encryption.md`, `docs/plan-001.yaml`, `docs/cycles/001.23.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.23 commit hash`.
 
         Out of bounds: no result-view UI (001.20); no share URL (001.22); no failure UX (001.21).
 
@@ -2660,7 +2660,7 @@ cycles:
         feat(infra): cycle 001.24 — prod deploy + Caddy
         ```
 
-        Stage: `infra/docker-compose.prod.yml`, `infra/Caddyfile`, `infra/deploy.sh`, `infra/deploy-log.md`, the Hangfire auth filter (`apps/api/**`), `.env.example` (prod keys; NOT `.env.prod`), `docs/plan-001.yaml`, `docs/cycles/001.24.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.24 commit hash`.
+        Stage: `infra/docker-compose.prod.yml`, `infra/Caddyfile`, `infra/deploy.sh`, `infra/deploy-log.md`, the Hangfire auth filter (`apps/api/**`), `.env.example` (prod keys; NOT `.env.prod`), `docs/plan-001.yaml`, `docs/cycles/001.24.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.24 commit hash`.
 
         Out of bounds: do NOT commit `.env.prod` or any secret; no backup/monitoring (001.25); no app feature changes.
 
@@ -2723,7 +2723,7 @@ cycles:
 
         Commit authorization given. Reviewer separation mandatory.
 
-        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.24.md` (deploy topology); `docs/plan-001.yaml` (status); `infra/`.
+        Mandatory reads: monorepo + project `CLAUDE.md`; `.claude/rules/{cycle-orchestration,tdd,commit,review-checklist}.md`; `docs/plan-001.yaml` (the cycle's spec + status — single source of truth); `docs/cycles/001.24.yaml` (deploy topology); `docs/plan-001.yaml` (status); `infra/`.
 
         Architecture review: **REQUIRED (sonnet, `devops-engineer` lead).** Spawn `devops-engineer` (sonnet) BEFORE RED. Lock: DR posture; the restore drill (documented + executed once). NO-GO → STOP.
 
@@ -2743,7 +2743,7 @@ cycles:
         feat(infra): cycle 001.25 — backup + monitoring
         ```
 
-        Stage: `infra/restore-runbook.md`, monitoring/Sentry config, `infra/deploy-log.md` (drill record), Sentry DSN wiring (env-only; no secrets committed), `docs/plan-001.yaml`, `docs/cycles/001.25.md`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.25 commit hash`.
+        Stage: `infra/restore-runbook.md`, monitoring/Sentry config, `infra/deploy-log.md` (drill record), Sentry DSN wiring (env-only; no secrets committed), `docs/plan-001.yaml`, `docs/cycles/001.25.yaml`. Drop unchanged. Hash-fill: `docs(progress): fill cycle 001.25 commit hash`.
 
         Out of bounds: no deploy-topology changes (001.24); no secrets committed; no app feature changes. This is the final plan-001 cycle — Phase 7 (pilot launch readiness) is non-TDD and runs separately.
 
