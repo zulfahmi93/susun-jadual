@@ -1,0 +1,49 @@
+# Secrets
+.env
+.env.prod
+*.env.local
+*.env.*.local
+
+# Project-private fixtures (real or anonymised pilot school data)
+docs/fixtures/
+
+# Next.js
+apps/web/.next/
+apps/web/node_modules/
+apps/web/out/
+apps/web/.turbo/
+apps/web/next-env.d.ts
+
+# .NET
+apps/api/bin/
+apps/api/obj/
+*.user
+*.suo
+
+# Python solver
+services/solver/__pycache__/
+services/solver/.pytest_cache/
+services/solver/.venv/
+services/solver/venv/
+**/*.pyc
+
+# Docker
+.docker/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Claude Code per-user settings (project agents + skills ARE committed)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# Logs
+*.log
+npm-debug.log*
+
+# Generated docs site (regenerate via tools/docs-gen)
+docs/html/
